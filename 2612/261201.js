@@ -9,36 +9,33 @@ const processQueue = (operations) => {
   let head = 0;
   // operationsのデータの数の分、先頭の命令に沿って以下を実行する
   for (let i = 0; i < operations.length; i++) {
-    if (operations[i][0] === "enqueue") {
+    const operation = operations[i][0];
+    if (operation === "enqueue") {
       // enqueueであれば、キューの空配列に同じ組の数字を格納する
-      result.push(operations[i][1]);
-    } else if (operations[i][0] === "dequeue") {
+      queue.push(operations[i][1]);
+    } else if (operation === "dequeue") {
       // dequeueであれば、操作結果の配列にheadに入っている数に従ったキューにある数を格納し、headを+1する
       // ただし、キューが空だとnullを入れる
-      if (queue.length !== 0) {
+      if (queue.length > head) {
         result.push(queue[head]);
         head += 1;
       } else {
         result.push(null);
       }
-    } else if (operations[i][0] === "peek") {
+    } else if (operation === "peek") {
       // peekであれば、headに入っている数に従ったキューの数を格納する
       // ただし、キューが空だとnullを入れる
-      if (queue.length !== 0) {
+      if (queue.length > head) {
         result.push(queue[head]);
       } else {
         result.push(null);
       }
-    } else if (operations[i][0] === "size") {
+    } else if (operation === "size") {
       // sizeであれば、キューの数-headを操作結果の配列に入れる
       result.push(queue.length - head);
-    } else if (operations[i][0] === "isEmpty") {
+    } else if (operation === "isEmpty") {
       // isEmptyであれば、キューの数-headが0ならtrue、1以上であればfalseを操作結果の配列に入れる
-      if (queue.length - head === 0) {
-        result.push(true);
-      } else {
-        result.push(false);
-      }
+      result.push(queue.length - head === 0);
     }
   }
   // 操作結果の配列を返す
@@ -105,3 +102,11 @@ console.log(processQueue([
 
 console.log(processQueue([]));
 // []
+
+console.log(processQueue([
+  ["enqueue", 10],
+  ["dequeue"],
+  ["peek"]
+]));
+
+// 期待する結果：[10, null]
