@@ -1,17 +1,26 @@
-const processQueueTs = (operations) => {
+type Command = 
+ | ["enqueue", number]
+ | ["dequeue"]
+ | ["peek"]
+ | ["size"]
+ | ["isEmpty"];
+
+type Commands = Command[];
+
+const processQueueTs = (operations: Commands): (number | null | boolean)[]  => {
   // 空配列のキューを作成する
-  const queue = [];
+  const queue: number[] = [];
   // 操作の結果を格納する空配列を作成する
-  const result = [];
+  const result: (number | null | boolean)[] = [];
   // 先頭の要素を指すhead=0を作成する
-  let head = 0;
+  let head: number = 0;
   // operationsのデータの数の分、先頭の命令に沿って以下を実行する
   for (let i = 0; i < operations.length; i++) {
-    const operation = operations[i][0];
-    if (operation === "enqueue") {
+    const operation = operations[i];
+    if (operation[0] === "enqueue") {
       // enqueueであれば、キューの空配列に同じ組の数字を格納する
-      queue.push(operations[i][1]);
-    } else if (operation === "dequeue") {
+      queue.push(operation[1]);
+    } else if (operation[0] === "dequeue") {
       // dequeueであれば、操作結果の配列にheadに入っている数に従ったキューにある数を格納し、headを+1する
       // ただし、キューが空だとnullを入れる
       if (queue.length > head) {
@@ -20,7 +29,7 @@ const processQueueTs = (operations) => {
       } else {
         result.push(null);
       }
-    } else if (operation === "peek") {
+    } else if (operation[0] === "peek") {
       // peekであれば、headに入っている数に従ったキューの数を格納する
       // ただし、キューが空だとnullを入れる
       if (queue.length > head) {
@@ -28,10 +37,10 @@ const processQueueTs = (operations) => {
       } else {
         result.push(null);
       }
-    } else if (operation === "size") {
+    } else if (operation[0] === "size") {
       // sizeであれば、キューの数-headを操作結果の配列に入れる
       result.push(queue.length - head);
-    } else if (operation === "isEmpty") {
+    } else if (operation[0] === "isEmpty") {
       // isEmptyであれば、キューの数-headが0ならtrue、1以上であればfalseを操作結果の配列に入れる
       result.push(queue.length - head === 0);
     }
