@@ -1,3 +1,4 @@
+// デックに対する操作を格納した二次元配列operationsを受け取り、各操作を順番に実行する関数processDequeを作成してください。
 const processDeque = (operations) => {
   // 操作の結果を格納する空配列を作成する
   const result = [];
@@ -6,7 +7,7 @@ const processDeque = (operations) => {
   // 先頭の要素を指すhead=0を作成する
   let head = 0;
   // 末尾の1つ先を指すtail=0を作成する
-  let tail = -1
+  let tail = 0;
   // operationsのデータの数の分、以下を実行する
   for (let i = 0; i < operations.length; i++) {
     const operation = operations[i][0];
@@ -32,7 +33,7 @@ const processDeque = (operations) => {
     // 空の場合はnullを結果配列に入れる
     else if (operation === "popFront") {
       if (deque.size !== 0) {
-        result.push(head);
+        result.push(deque.get(head));
         deque.delete(head);
         head += 1;
       } else {
@@ -48,7 +49,7 @@ const processDeque = (operations) => {
     else if (operation === "popBack") {
       if (deque.size !== 0) {
         tail -= 1;
-        result.push(tail);
+        result.push(deque.get(tail));
         deque.delete(tail);
       } else {
         result.push(null);
@@ -57,11 +58,23 @@ const processDeque = (operations) => {
     // peekFrontの場合
     // headに対応する値を結果配列に入れる
     // 空の場合はnullを結果配列に入れる
-    
+    else if (operation === "peekFront") {
+      if (deque.size !== 0 ) {
+        result.push(deque.get(head)); 
+      } else {
+        result.push(null);
+      }
+    } 
     // peekBackの場合
     // tail-1に対応する値を結果配列に入れる
     // 空の場合はnullを結果配列に入れる
-
+    else if (operation === "peekBack") {
+      if (deque.size !== 0 ) {
+        result.push(deque.get(tail - 1)); 
+      } else {
+        result.push(null);
+      }
+    }
     // sizeの場合
     // Mapの要素数を結果配列に入れる
     else if (operation === "size") {
@@ -73,24 +86,8 @@ const processDeque = (operations) => {
       result.push(deque.size === 0);
     }
   }
-  //   } else if (operation === "peek") {
-  //     // peekであれば、headに入っている数に従ったキューの数を格納する
-  //     // ただし、キューが空だとnullを入れる
-  //     if (queue.length > head) {
-  //       result.push(queue[head]);
-  //     } else {
-  //       result.push(null);
-  //     }
-  //   } else if (operation === "size") {
-  //     // sizeであれば、キューの数-headを操作結果の配列に入れる
-  //     result.push(queue.length - head);
-  //   } else if (operation === "isEmpty") {
-  //     // isEmptyであれば、キューの数-headが0ならtrue、1以上であればfalseを操作結果の配列に入れる
-  //     result.push(queue.length - head === 0);
-  //   }
-  // }
-
   // 結果を返す
+  return result;
 };
 
 console.log(processDeque([
