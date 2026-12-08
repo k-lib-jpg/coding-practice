@@ -1,0 +1,142 @@
+// 整数の追加・削除・最大値の取得を行う操作配列operationsが与えられます。
+// 各操作を順番に実行する関数processMonotonicQueueを実装してください。
+// ただし、今回は通常のキューと単調キューの2つを使って、通常のキューの最大値を効率的に管理することを目的とします。
+
+const processMonotonicQueue = (operations) => {
+  // 空配列のキューを作成する
+  const queue = [];
+  // 最大値を格納する空配列の単調キューを作成する
+  const monoQueue = [];
+  // 操作の結果を格納する空配列を作成する
+  const result = [];
+  // 先頭の要素を指すhead=0を作成する
+  let head = 0;
+  // 単調キューの先頭を指すmonoHead=0を作成する
+  let monoHead = 0;
+  // operationsのデータの数の分、先頭の命令に沿って以下を実行する
+  for (let i = 0; i < operations.length; i++) {
+    const operation = operations[i];
+    // enqueueの場合、通常のキューに数字を追加する
+    // 単調キューが空ではなく、末尾の値が追加する値よりも小さい間、末尾の要素を取り出す
+    // その後、単調キューの末尾に数字を加える
+    if (operation[0] === "enqueue") {
+      
+    } 
+    // dequeueの場合、通常のキューが空でなければ先頭の値を結果配列に格納する
+    // 取り出した値と単調キューの先頭の値が一致した場合、単調キューから先頭の数字を抜く
+    // headを+1する
+    // 空の場合はnullを格納する
+    else if (operation[0] === "dequeue") {
+
+    }
+    // getMaxの場合
+    // 単調キューが空でなければ、単調キューの先頭の数字を結果配列に格納する
+    // 空の場合はnullを格納する
+    else if (operation[0] === "getMax") {
+
+    }
+    // sizeであれば、キューの数-headを操作結果の配列に入れる
+    else if (operation[0] === "size") {
+
+    }
+    // isEmptyであれば、キューの数-headが0ならtrue、1以上であればfalseを操作結果の配列に入れる
+    else if (operation[0] === "isEmpty") {
+
+    }
+  }
+  // 操作結果の配列を返す
+};
+
+console.log(processMonotonicQueue([
+  ["enqueue", 3],
+  ["enqueue", 1],
+  ["enqueue", 5],
+  ["enqueue", 2],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["dequeue"],
+  ["getMax"],
+  ["size"]
+]));
+// [5, 3, 5, 1, 5, 2, 1]
+
+console.log(processMonotonicQueue([
+  ["dequeue"],
+  ["getMax"],
+  ["peek"],
+  ["size"],
+  ["isEmpty"]
+]));
+// [null, null, null, 0, true]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 10],
+  ["enqueue", 20],
+  ["enqueue", 30],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["isEmpty"]
+]));
+// [30, 10, 30, 20, 30, 30, null, true]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 30],
+  ["enqueue", 20],
+  ["enqueue", 10],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["isEmpty"]
+]));
+// [30, 30, 20, 20, 10, 10, true]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 5],
+  ["enqueue", 5],
+  ["enqueue", 3],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"]
+]));
+// [5, 5, 5, 5, 3]
+
+console.log(processMonotonicQueue([
+  ["enqueue", -5],
+  ["enqueue", -2],
+  ["enqueue", 0],
+  ["getMax"],
+  ["peek"],
+  ["dequeue"],
+  ["getMax"],
+  ["dequeue"],
+  ["dequeue"],
+  ["getMax"]
+]));
+// [0, -5, -5, 0, -2, 0, null]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 100],
+  ["dequeue"],
+  ["getMax"],
+  ["enqueue", 200],
+  ["peek"],
+  ["getMax"],
+  ["size"],
+  ["isEmpty"]
+]));
+// [100, null, 200, 200, 1, false]
+
+console.log(processMonotonicQueue([]));
+// []
