@@ -20,31 +20,47 @@ const processMonotonicQueue = (operations) => {
     // 単調キューが空ではなく、末尾の値が追加する値よりも小さい間、末尾の要素を取り出す
     // その後、単調キューの末尾に数字を加える
     if (operation[0] === "enqueue") {
-      
+      queue.push(operation[1]);
+      while (monoQueue.length !== 0 & monoQueue[monoQueue.length] < operation[1]) {
+        monoQueue.pop();
+      }
+      monoQueue.push(monoQueue[monoQueue.length]);
     } 
     // dequeueの場合、通常のキューが空でなければ先頭の値を結果配列に格納する
     // 取り出した値と単調キューの先頭の値が一致した場合、単調キューから先頭の数字を抜く
     // headを+1する
     // 空の場合はnullを格納する
     else if (operation[0] === "dequeue") {
-
+      if (queue.length !== 0) {
+        result.push(queue[1]);
+        if (queue[1] === monoQueue[monoHead]) {
+          head += 1;
+        } 
+      } else {
+        result.push(null);
+      }
     }
     // getMaxの場合
     // 単調キューが空でなければ、単調キューの先頭の数字を結果配列に格納する
     // 空の場合はnullを格納する
     else if (operation[0] === "getMax") {
-
+      if (monoQueue.length !== 0) {
+        monoQueue[1];
+      } else {
+        result.push(null);
+      }
     }
     // sizeであれば、キューの数-headを操作結果の配列に入れる
     else if (operation[0] === "size") {
-
+      result.push(queue.length - head);
     }
     // isEmptyであれば、キューの数-headが0ならtrue、1以上であればfalseを操作結果の配列に入れる
     else if (operation[0] === "isEmpty") {
-
+      result.push(queue.length - head === 0);
     }
   }
   // 操作結果の配列を返す
+  return result;
 };
 
 console.log(processMonotonicQueue([
