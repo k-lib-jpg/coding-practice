@@ -21,21 +21,22 @@ const processMonotonicQueue = (operations) => {
     // その後、単調キューの末尾に数字を加える
     if (operation[0] === "enqueue") {
       queue.push(operation[1]);
-      while (monoQueue.length !== 0 & monoQueue[monoQueue.length] < operation[1]) {
+      while (monoQueue.length > monoHead && monoQueue[monoQueue.length - 1] < operation[1]) {
         monoQueue.pop();
       }
-      monoQueue.push(monoQueue[monoQueue.length]);
+      monoQueue.push(operation[1]);
     } 
     // dequeueの場合、通常のキューが空でなければ先頭の値を結果配列に格納する
     // 取り出した値と単調キューの先頭の値が一致した場合、単調キューから先頭の数字を抜く
     // headを+1する
     // 空の場合はnullを格納する
     else if (operation[0] === "dequeue") {
-      if (queue.length !== 0) {
-        result.push(queue[1]);
-        if (queue[1] === monoQueue[monoHead]) {
-          head += 1;
+      if (queue.length > head) {
+        result.push(queue[head]);
+        if (queue[head] === monoQueue[monoHead]) {
+          monoHead += 1;
         } 
+        head += 1;
       } else {
         result.push(null);
       }
@@ -44,12 +45,21 @@ const processMonotonicQueue = (operations) => {
     // 単調キューが空でなければ、単調キューの先頭の数字を結果配列に格納する
     // 空の場合はnullを格納する
     else if (operation[0] === "getMax") {
-      if (monoQueue.length !== 0) {
-        monoQueue[1];
+      if (monoQueue.length > monoHead) {
+        result.push(monoQueue[monoHead]);
       } else {
         result.push(null);
       }
     }
+    // peekであれば、headに入っている数に従ったキューの数を格納する
+    // ただし、キューが空だとnullを入れる
+    else if (operation[0] === "peek") {
+      if (queue.length > head) {
+       result.push(queue[head]);
+      } else {
+        result.push(null);
+      }
+    } 
     // sizeであれば、キューの数-headを操作結果の配列に入れる
     else if (operation[0] === "size") {
       result.push(queue.length - head);
@@ -156,3 +166,34 @@ console.log(processMonotonicQueue([
 
 console.log(processMonotonicQueue([]));
 // []
+
+console.log(processMonotonicQueue([
+  ["enqueue", 3],
+  ["dequeue"],
+  ["enqueue", 5],
+  ["getMax"],
+  ["peek"],
+  ["size"]
+]));
+// [3, 5, 5, 1]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 10],
+  ["dequeue"],
+  ["dequeue"],
+  ["dequeue"],
+  ["size"],
+  ["isEmpty"]
+]));
+// [10, null, null, 0, true]
+
+console.log(processMonotonicQueue([
+  ["enqueue", 10],
+  ["enqueue", 5],
+  ["dequeue"],
+  ["enqueue", 20],
+  ["getMax"],
+  ["dequeue"],
+  ["getMax"]
+]));
+// [10, 20, 5, 20]
